@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>青草镇守夜人 · 狼来了！</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#2e2a4f;--pink:#ff8fab;--pink2:#ff4f87;--yellow:#ffd93d;--mint:#5eead4;--sky:#7dd3fc;--lav:#c4b5fd;--peach:#ffb38a;--card:#fffef9;--red:#ff4757;--bounce:cubic-bezier(.34,1.8,.5,1)}
+html,body{margin:0;padding:0}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,#8fd8ff 0%,#c8f4e4 38%,#fff3c4 68%,#ffd9e8 100%);transition:background .6s;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff90 2.2px,transparent 2.6px),radial-gradient(#ff8fab55 2px,transparent 2.4px);background-size:46px 46px,64px 64px;background-position:0 0,22px 30px;opacity:.55}
+body.night{background:linear-gradient(180deg,#0f173f 0%,#1c2560 48%,#3a2a72 100%);color:#eef0ff}
+body.night::before{content:"✦ · ✧ · ✦ · · ✧ ✦ · · ✧ · ✦ · ✧ · · ✦ · ✧";position:fixed;inset:0;color:#ffffff66;font-size:15px;letter-spacing:38px;line-height:64px;pointer-events:none;overflow:hidden;background:none;opacity:1;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+#app{max-width:560px;margin:0 auto;padding:14px 12px calc(172px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
+h1,h2,h3{margin:0;letter-spacing:.5px}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
+.jelly{border-radius:999px;padding:13px 20px;font-size:16px;font-weight:900;background:linear-gradient(180deg,#ffb3c9,var(--pink2));color:#fff;border:2.5px solid #fff;box-shadow:0 5px 0 #cf2f68,0 12px 22px #ff4f8755;transition:transform .16s var(--bounce),box-shadow .12s;min-height:52px}
+.jelly:active{transform:translateY(4px) scale(.96);box-shadow:0 1px 0 #cf2f68}
+.jelly:disabled{opacity:.45;pointer-events:none}
+.jelly.blue{background:linear-gradient(180deg,#a8dcff,#38a3e8);box-shadow:0 5px 0 #2473ad,0 12px 22px #38a3e855}
+.jelly.green{background:linear-gradient(180deg,#8ff0cd,#22b57f);box-shadow:0 5px 0 #17855d,0 12px 22px #22b57f55}
+.jelly.ghost{background:#ffffffdd;color:var(--ink);box-shadow:0 4px 0 #0002}
+body.night .jelly.ghost{background:#ffffff26;color:#fff}
+@media(hover:hover){.jelly:hover,.mode:hover{transform:translateY(-2px) rotate(-.4deg)}}
+.sticker{background:var(--card);border:3px solid #fff;border-radius:24px;box-shadow:0 5px 0 #2e2a4f14,0 16px 30px #7a5aa026;padding:16px;position:relative;animation:popin .45s var(--bounce) both}
+@keyframes popin{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.grid .sticker:nth-child(2n){animation-delay:.06s}.grid .sticker:nth-child(3n){animation-delay:.12s}
+body.night .sticker{background:linear-gradient(180deg,#262e66,#20265a);border-color:#4a55a8;color:#eef0ff;box-shadow:0 5px 0 #0007,0 16px 30px #0006}
+.tape::before{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);width:104px;height:24px;background:repeating-linear-gradient(45deg,#ffe89add 0 10px,#ffd93dcc 10px 20px);border-radius:4px;box-shadow:0 2px 5px #0002;z-index:2}
+.tag{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:900;background:var(--yellow);color:#6b4e00;transform:rotate(-2deg);border:2px solid #fff;box-shadow:0 2px 0 #0001}
+.tag.pink{background:var(--pink);color:#fff}.tag.mint{background:var(--mint);color:#065f4a}.tag.sky{background:var(--sky);color:#0b4a73}.tag.red{background:var(--red);color:#fff}
+.hero{text-align:center;padding:24px 14px 18px;background:linear-gradient(180deg,#fffef9,#fff6e8);overflow:visible}
+body.night .hero{background:linear-gradient(180deg,#262e66,#20265a)}
+.hero .critters{font-size:62px;line-height:1.2;letter-spacing:8px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+.hero h1{font-size:38px;letter-spacing:3px;text-shadow:3px 3px 0 var(--yellow),6px 6px 0 #ff8fab55}
+body.night .hero h1{text-shadow:3px 3px 0 var(--pink2)}
+.hero p{margin:9px 0 0;font-size:15px;opacity:.9;line-height:1.65;font-weight:600}
+.modes{display:grid;gap:13px;margin-top:16px}
+.mode{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:16px;border-radius:22px;background:var(--card);border:3px solid #fff;box-shadow:0 5px 0 #2e2a4f14,0 12px 24px #7a5aa01f;font-size:15px;min-height:76px;position:relative;color:var(--ink);transition:transform .16s var(--bounce);animation:popin .45s var(--bounce) both}
+.mode:nth-child(2){background:linear-gradient(120deg,#e6fff5,#fffef9);animation-delay:.05s}
+.mode:nth-child(3){background:linear-gradient(120deg,#fff3d6,#fffef9);animation-delay:.1s}
+.mode:nth-child(4){background:linear-gradient(120deg,#ffe3ee,#fffef9);animation-delay:.15s}
+body.night .mode{background:#232a5c;border-color:#39428a;color:#fff}
+.mode .ic{font-size:32px;width:56px;height:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:center;background:#fff;border:2.5px dashed var(--pink);border-radius:18px;transform:rotate(-4deg)}
+.mode b{font-size:18.5px;display:block}
+.mode small{opacity:.78;line-height:1.5;display:block;margin-top:2px;font-weight:600}
+.mode .rec{position:absolute;top:-11px;right:12px;animation:wiggle 1.6s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.06)}}
+.mode:active{transform:scale(.97)}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hud .chip{flex:1;min-width:66px;text-align:center;background:#ffffffeb;border:2.5px solid #fff;border-radius:18px;padding:8px 4px;font-weight:900;font-size:15.5px;box-shadow:0 3px 0 #0001}
+.hud .chip:nth-child(1){background:#e0f2fe}.hud .chip:nth-child(2){background:#dcfce7}.hud .chip:nth-child(3){background:#fef3c7}.hud .chip:nth-child(4){background:#ffe4ec}
+body.night .hud .chip{background:#ffffff20;color:#fff;border-color:#ffffff30}
+.hud .chip small{display:block;font-size:11px;opacity:.65;font-weight:700}
+.trustbar{height:17px;border-radius:999px;background:#00000018;border:2px solid #ffffffaa;overflow:hidden;margin-top:6px}
+.trustbar i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(45deg,#ff5d8f 0 12px,#ffb3c9 12px 24px);transition:width .5s var(--bounce)}
+.phasebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px 10px}
+.phasebar h2{font-size:22.5px;text-shadow:2px 2px 0 #ffffff99}
+body.night .phasebar h2{text-shadow:2px 2px 0 #ff4f8755}
+.mapwrap{border-radius:26px;overflow:hidden;border:3.5px solid #fff;box-shadow:0 6px 0 #2e2a4f14,0 16px 30px #0002;position:relative;background:linear-gradient(180deg,#b8f0c0,#7fe0a8 55%,#ffe9a8)}
+body.night .mapwrap{background:linear-gradient(180deg,#1a2150,#24306e 60%,#2e3a7a);border-color:#4a55a8}
+.map{position:relative;height:348px}
+.map::before{content:"☁️ ☁️";position:absolute;top:6px;left:12px;font-size:20px;letter-spacing:120px;opacity:.85;z-index:1;animation:drift 9s ease-in-out infinite alternate}
+body.night .map::before{content:"✦ ✧ ✦";color:#fff}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(26px)}}
+.map .sea{position:absolute;right:0;bottom:0;width:48%;height:46%;background:radial-gradient(ellipse at 82% 92%,#4fc3f7 0%,#a8dcff 55%,transparent 72%);border-radius:60% 0 0 0}
+body.night .map .sea{background:radial-gradient(ellipse at 82% 92%,#2b5aa8 0%,#35549b 55%,transparent 72%)}
+.map .lake{position:absolute;left:3%;top:5%;width:27%;height:21%;background:linear-gradient(180deg,#a8dcff,#6fc7f2);border:2.5px solid #ffffffbb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+body.night .map .lake{background:#35549b}
+.map .hill{position:absolute;top:1%;right:6%;font-size:30px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.vnode{position:absolute;transform:translate(-50%,-50%);background:none;text-align:center;width:76px;padding:2px;z-index:2;min-height:44px;transition:transform .15s var(--bounce)}
+.vnode:active{transform:translate(-50%,-50%) scale(.9)}
+.vnode .badge{width:43px;height:43px;margin:0 auto;border-radius:16px;background:#fffdf7;border:3px solid #fff;box-shadow:0 3px 0 #0002;display:flex;align-items:center;justify-content:center;font-size:22px;position:relative}
+body.night .vnode .badge{background:#2c3570}
+.vnode .nm{display:inline-block;margin-top:2px;background:#fffdf7f0;border-radius:9px;padding:1px 7px;font-size:11.5px;font-weight:900;line-height:1.5;color:#33304d}
+body.night .vnode .nm{background:#161d47e8;color:#fff}
+.vnode .sub{font-size:10px;background:#2e2a4f66;color:#fff;border-radius:7px;padding:0 5px;display:inline-block;line-height:1.5;white-space:nowrap;font-weight:700}
+.vnode.sel .badge{outline:3.5px solid var(--pink2);animation:bob 1.4s ease-in-out infinite}
+.vnode.alert .badge{animation:shake .45s ease-in-out infinite alternate;border-color:var(--red)}
+@keyframes shake{from{transform:rotate(-5deg) scale(1.05)}to{transform:rotate(5deg) scale(1.14)}}
+.vnode .boom{position:absolute;top:-26px;left:50%;transform:translateX(-50%) rotate(-4deg);background:var(--red);color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px #ff475766;z-index:3;border:2px solid #fff}
+.grid{display:grid;gap:13px;margin-top:12px}
+.card h3{font-size:17.5px}
+.card p{margin:6px 0;line-height:1.65;font-size:14.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .jelly{flex:1}
+.mini{border-radius:999px;padding:10px 13px;font-weight:900;font-size:14px;background:#f1eaff;color:#4a3d99;min-height:46px;box-shadow:0 3.5px 0 #c9bcff;flex:1;border:2px solid #fff;transition:transform .14s var(--bounce)}
+.mini:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 #c9bcff}
+.mini:disabled{opacity:.4;pointer-events:none}
+.mini.on{background:linear-gradient(180deg,#ffb3c9,var(--pink2));color:#fff;box-shadow:0 3.5px 0 #cf2f68}
+body.night .mini{background:#39428a;color:#dfe4ff;box-shadow:0 3.5px 0 #161d47}
+body.night .mini.on{background:var(--pink2);color:#fff}
+.clue{background:#fff7d6;border:2.5px dashed #f0c75e;border-radius:16px;padding:9px 12px;font-size:14.5px;line-height:1.55;font-weight:600;transform:rotate(-.5deg)}
+.clue:nth-child(even){transform:rotate(.5deg)}
+body.night .clue{background:#2c2a55;border-color:#8a7bd8}
+.rep{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin-top:6px}
+.repbar{flex:1;height:11px;border-radius:99px;background:#0002;overflow:hidden;border:1.5px solid #ffffff88}
+.repbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd93d,#5eead4);transition:width .5s}
+.flip{animation:flipin .55s var(--bounce) both}
+@keyframes flipin{from{transform:rotateX(88deg) scale(.94);opacity:0}to{transform:none;opacity:1}}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#2e2a4f33 40%)}
+.bottombar .inner{max-width:536px;margin:0 auto;display:flex;gap:10px}
+.bottombar .jelly{flex:1;font-size:17.5px}
+.soundbar{display:flex;justify-content:flex-end;margin:10px 2px 0}.soundbar button{font-size:14px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%) translateY(-170px) rotate(-2deg);background:#2e2a4f;color:#fff;padding:11px 18px;border-radius:999px;font-weight:900;font-size:14.5px;z-index:50;transition:transform .35s var(--bounce);box-shadow:0 10px 24px #0005;max-width:92vw;text-align:center;border:2.5px solid var(--yellow)}
+.toast.show{transform:translateX(-50%) rotate(-1deg)}
+.ach{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ach .a{border-radius:18px;padding:12px;background:linear-gradient(140deg,#ffffff,#fff6e8);border:2.5px solid #fff;box-shadow:0 3px 0 #0001;font-size:13.5px;line-height:1.5}
+body.night .ach .a{background:#ffffff14}
+.ach .a.lock{opacity:.45;filter:grayscale(1)}
+details{margin-top:12px}
+summary{font-weight:900;cursor:pointer;padding:12px 4px;min-height:44px;font-size:16px}
+details p,details li{font-size:14.5px;line-height:1.7}
+.mooncal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mooncal span{width:35px;height:35px;border-radius:12px;background:#ffffffcc;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;transform:rotate(-2deg)}
+body.night .mooncal span{background:#ffffff1a}
+.mooncal span.done{background:var(--mint);color:#065f4a}
+.mooncal span.now{background:var(--yellow);outline:2.5px solid var(--pink2);color:#6b4e00;animation:wiggle 1.4s ease-in-out infinite}
+.mooncal span.king{background:#3b2d5e;color:#ffd93d}
+.biggrade{font-size:58px;text-align:center;line-height:1.2;animation:bob 2s ease-in-out infinite}
+.kv{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:2px dashed #0001;font-size:15px;font-weight:600}
+body.night .kv{border-color:#fff2}
+.tut-hl{outline:4px solid var(--pink2)!important;outline-offset:3px;box-shadow:0 0 0 8px #ff5d8f33,0 14px 28px #7a5aa033!important;position:relative;z-index:5}
+.tutcard{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:60;max-width:536px;margin:0 auto;background:#2e2a4f;color:#fff;border:3px solid var(--yellow);border-radius:22px;padding:14px 16px;box-shadow:0 16px 36px #0007;animation:popin .4s var(--bounce) both}
+.tutcard h3{font-size:17px;margin-bottom:5px}.tutcard p{margin:0 0 11px;line-height:1.6;font-size:14.5px}
+.tutcard .row .jelly{min-height:46px;padding:10px 14px;font-size:15px}
+.tutdots{letter-spacing:4px;font-size:12px;opacity:.9}
+@media(min-width:700px){.map{height:398px}.hero h1{font-size:45px}}
+@media(max-width:380px){.hero h1{font-size:33px}.hero .critters{font-size:52px}.vnode{width:68px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* 青草镇守夜人 H5 · 纯前端单文件 · 无外部请求 · 存档 localStorage */
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2500)}
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p||30)}catch(e){}}
+/* ===== 声音：WebAudio 合成，无外部音频文件。默认开，首次点击/按键后才创建并播放（浏览器自动播放限制） ===== */
+var AC=null,masterGain=null,sfxGain=null,musicGain=null,noiseBuf=null;
+var muted=false;try{muted=localStorage.getItem("qcz_muted_v1")==="1"}catch(e){}
+var audioUnlocked=false,lastSfxAt=0,bgmMode="day",bgmTimer=null,bgmStep=0,bgmNextTime=0;
+function ensureAudio(){
+  if(muted)return false;
+  try{
+    if(!AC){
+      var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;
+      AC=new Ctx();
+      var comp=AC.createDynamicsCompressor();
+      comp.threshold.value=-18;comp.knee.value=18;comp.ratio.value=6;comp.attack.value=.004;comp.release.value=.18;
+      masterGain=AC.createGain();masterGain.gain.value=.9;
+      sfxGain=AC.createGain();sfxGain.gain.value=.9;
+      musicGain=AC.createGain();musicGain.gain.value=.55;
+      sfxGain.connect(masterGain);musicGain.connect(masterGain);masterGain.connect(comp);comp.connect(AC.destination);
+      noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
+      var ch=noiseBuf.getChannelData(0);for(var i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+    }
+    if(AC.state==="suspended"&&AC.resume)AC.resume();
+    audioUnlocked=true;startBgm();return true;
+  }catch(e){return false}
+}
+function tone(freq,dur,type,vol,delay,slideTo,isMusic){
+  if(muted||!ensureAudio())return;
+  try{
+    var t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+    if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(30,slideTo),t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||.06,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(isMusic?musicGain:sfxGain);o.start(t);o.stop(t+dur+.03);
+  }catch(e){}
+}
+function noiseHit(dur,vol,delay,filterFreq,filterType){
+  if(muted||!ensureAudio()||!noiseBuf)return;
+  try{
+    var t=AC.currentTime+(delay||0),src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+    src.buffer=noiseBuf;src.loop=true;f.type=filterType||"lowpass";f.frequency.value=filterFreq||900;
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.05,t+.008);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    src.connect(f);f.connect(g);g.connect(sfxGain);src.start(t);src.stop(t+dur+.03);
+  }catch(e){}
+}
+function seq(notes,type,vol,gap,dur){
+  notes.forEach(function(f,i){if(f)tone(f,dur||.18,type||"triangle",vol||.055,i*(gap||.11))});
+}
+function sfx(name){
+  if(muted)return;lastSfxAt=Date.now();
+  switch(name){
+    case "click":tone(660,.07,"sine",.04);tone(990,.05,"sine",.018,.015);break;
+    case "tap":tone(560,.07,"triangle",.045);break;
+    case "task":seq([659,880,1047],"triangle",.055,.09,.16);noiseHit(.08,.018,.02,2400,"highpass");break;
+    case "build":noiseHit(.07,.07,0,650);noiseHit(.07,.06,.13,650);seq([392,523],"triangle",.05,.13,.16);break;
+    case "day":seq([523,659,784],"triangle",.05,.1,.2);break;
+    case "home":seq([587,523],"sine",.045,.09,.15);break;
+    case "night":seq([392,330,262],"sine",.055,.16,.28);tone(440,.16,"sine",.025,.55,415);tone(440,.2,"sine",.022,.82,415);break;
+    case "alarm":seq([784,659,784,659],"triangle",.05,.17,.15);noiseHit(.09,.025,.02,1800,"bandpass");noiseHit(.09,.025,.36,1800,"bandpass");break;
+    case "king":tone(98,.5,"sine",.11,0,65);tone(98,.5,"sine",.11,.32,65);tone(147,.65,"triangle",.07,.64,110);seq([220,233,220],"triangle",.045,.18,.3);noiseHit(.35,.035,.64,420);break;
+    case "dispatch":noiseHit(.06,.045,0,500);noiseHit(.06,.04,.13,500);noiseHit(.06,.045,.26,500);seq([523,659],"triangle",.04,.13,.14);break;
+    case "fortify":noiseHit(.09,.085,0,380);noiseHit(.09,.075,.15,380);noiseHit(.11,.085,.3,320);tone(196,.22,"triangle",.045,.3);break;
+    case "none":tone(440,.14,"sine",.04,0,370);break;
+    case "verifyReal":seq([880,880,1175],"triangle",.055,.13,.16);noiseHit(.12,.03,0,1600,"bandpass");break;
+    case "verifyFake":seq([659,587,523],"sine",.05,.12,.2);break;
+    case "saved":seq([523,659,784,1047],"triangle",.06,.1,.2);noiseHit(.14,.02,.1,2600,"highpass");break;
+    case "fakeSeen":seq([880,1047,880],"sine",.05,.1,.16);break;
+    case "lost":seq([330,262,196],"triangle",.06,.18,.3);tone(98,.45,"sine",.07,.1,73);break;
+    case "neutral":seq([523,587],"sine",.04,.11,.16);break;
+    case "settle":seq([523,659,784],"triangle",.05,.12,.22);break;
+    case "achievement":seq([880,1175,1568,2093],"sine",.05,.09,.24);noiseHit(.2,.018,.05,3200,"highpass");break;
+    case "error":tone(185,.16,"square",.022,0,165);tone(165,.18,"square",.02,.14,147);break;
+    case "success":seq([659,880],"triangle",.05,.1,.18);break;
+    case "finishGood":seq([523,659,784,1047,784,1047],"triangle",.06,.13,.26);break;
+    case "finishBad":seq([392,330,262,220],"triangle",.055,.18,.32);break;
+    default:tone(660,.1,"sine",.045);
+  }
+}
+function beep(f,d){tone(f||660,d||.12,"sine",.05)}
+/* 背景音乐：白天轻快五声音阶 / 夜晚低沉稀疏 / 狼王夜更紧。全部合成，音量压低。 */
+var BGM={
+  day:{step:.4,melody:[523,587,659,784,659,587,523,587,440,523,587,659,587,523,440,0],bass:[131,175,196,175],pad:[262,330,392],melVol:.026,bassVol:.032},
+  night:{step:.58,melody:[220,0,262,0,196,0,233,0,220,0,175,0,196,0,147,0],bass:[110,98,87,98],pad:[220,262,330],melVol:.02,bassVol:.04},
+  king:{step:.46,melody:[220,0,233,220,0,196,0,175,220,0,262,233,0,196,147,0],bass:[98,98,87,92],pad:[220,233,330],melVol:.022,bassVol:.048}
+};
+function scheduleBgmStep(step,when){
+  var cfg=BGM[bgmMode]||BGM.day,delay=Math.max(0,when-AC.currentTime),idx=step%16;
+  var note=cfg.melody[idx];if(note)tone(note,cfg.step*1.7,"triangle",cfg.melVol,delay,null,true);
+  if(idx%4===0)tone(cfg.bass[(idx/4)%4],cfg.step*3.4,"sine",cfg.bassVol,delay,null,true);
+  if(bgmMode==="king"&&idx%2===0)tone(65,.18,"sine",.05,delay,49,true);
+  if(idx===0)cfg.pad.forEach(function(f){tone(f,cfg.step*8,"sine",.011,delay,null,true)});
+}
+function bgmTick(){
+  if(muted||!AC||!audioUnlocked||document.visibilityState==="hidden")return;
+  var cfg=BGM[bgmMode]||BGM.day;
+  if(bgmNextTime<AC.currentTime)bgmNextTime=AC.currentTime+.06;
+  while(bgmNextTime<AC.currentTime+.65){scheduleBgmStep(bgmStep,bgmNextTime);bgmStep++;bgmNextTime+=cfg.step}
+}
+function startBgm(){
+  if(muted||!AC||!audioUnlocked||bgmTimer)return;
+  bgmTimer=setInterval(bgmTick,220); /* 先占位，防止 tone->ensureAudio->startBgm 递归 */
+  bgmNextTime=Math.max(bgmNextTime,AC.currentTime+.06);bgmTick();
+}
+function stopBgm(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}bgmNextTime=0}
+function setBgmMode(mode){
+  if(!BGM[mode])mode="day";
+  if(bgmMode!==mode){bgmMode=mode;bgmStep=0;if(AC)bgmNextTime=Math.min(bgmNextTime||0,AC.currentTime+.08)}
+  if(audioUnlocked&&!muted)startBgm();
+}
+function soundBtnHTML(){
+  return '<div class="soundbar"><button class="mini" onclick="toggleSound()" aria-pressed="'+(!muted)+'">'+(muted?"🔇 声音：关（点开）":"🔊 声音：开（点静音）")+'</button></div>';
+}
+function toggleSound(){
+  muted=!muted;
+  try{localStorage.setItem("qcz_muted_v1",muted?"1":"0")}catch(e){}
+  if(muted){stopBgm();if(AC&&AC.suspend)AC.suspend()}
+  else{ensureAudio();sfx("click")}
+  render();
+}
+document.addEventListener("pointerdown",function(){ensureAudio()},true);
+document.addEventListener("keydown",function(){ensureAudio()},true);
+document.addEventListener("click",function(e){
+  ensureAudio();
+  var t=e.target;
+  if(t&&t.closest&&t.closest("button,summary")&&Date.now()-lastSfxAt>90)sfx("click");
+});
+document.addEventListener("visibilitychange",function(){
+  if(!AC)return;
+  if(document.visibilityState==="hidden"){stopBgm();if(AC.suspend)AC.suspend()}
+  else if(!muted&&audioUnlocked){if(AC.resume)AC.resume();startBgm()}
+});
+
+var VILLAGES=[
+{id:"hubian",name:"湖边街",short:"湖边",icon:"🏠",x:20,y:19,cost:1,sheep:8,terrain:"lake"},
+{id:"zhongxin",name:"中心街",short:"中心",icon:"🏡",x:45,y:15,cost:1,sheep:7,terrain:"town"},
+{id:"dengta",name:"灯塔街",short:"灯塔",icon:"🗼",x:65,y:25,cost:1,sheep:7,terrain:"town"},
+{id:"shanpo",name:"山坡村",short:"山坡",icon:"⛰️",x:86,y:13,cost:2,sheep:6,terrain:"mountain"},
+{id:"xitian",name:"西田村",short:"西田",icon:"🏠",x:13,y:43,cost:1,sheep:8,terrain:"field"},
+{id:"jingbian",name:"井边村",short:"井边",icon:"🛖",x:38,y:39,cost:1,sheep:8,terrain:"field"},
+{id:"dongtian",name:"东田村",short:"东田",icon:"🏠",x:60,y:47,cost:1,sheep:8,terrain:"field"},
+{id:"maitian",name:"麦田庄",short:"麦田",icon:"🌾",x:87,y:37,cost:2,sheep:9,terrain:"farm"},
+{id:"hebian",name:"河边村",short:"河边",icon:"🛖",x:21,y:69,cost:2,sheep:7,terrain:"field"},
+{id:"haibian",name:"海边村",short:"海边",icon:"🏠",x:44,y:67,cost:1,sheep:8,terrain:"coast"},
+{id:"yugang",name:"渔港村",short:"渔港",icon:"⚓",x:67,y:71,cost:2,sheep:9,terrain:"coast"},
+{id:"xiaodao",name:"小岛村",short:"小岛",icon:"🏝️",x:87,y:65,cost:2,sheep:6,terrain:"island"},
+{id:"huatian",name:"花田庄",short:"花田",icon:"🌻",x:50,y:90,cost:2,sheep:7,terrain:"farm"}];
+var VBY={};VILLAGES.forEach(function(v){VBY[v.id]=v});
+var VILLAGERS=[
+{name:"阿海",home:"yugang",rep:78,person:"渔民",line:"潮水我比谁都熟。"},
+{name:"老陈头",home:"shanpo",rep:85,person:"老猎户",line:"脚印不会撒谎。"},
+{name:"小满",home:"jingbian",rep:32,person:"爱闹",line:"上次真不是我喊的……好吧，有一次是。"},
+{name:"阿婆英",home:"hubian",rep:88,person:"沉稳",line:"我耳背，但羊叫听得清。"},
+{name:"阿强",home:"maitian",rep:55,person:"胆小",line:"我、我真看见黑影了！"},
+{name:"秀兰",home:"zhongxin",rep:72,person:"沉稳",line:"先别慌，我数过羊了。"},
+{name:"大刘",home:"dongtian",rep:48,person:"爱闹",line:"夜里无聊，喊一嗓子热闹热闹？"},
+{name:"阿珍",home:"xiaodao",rep:80,person:"渔民",line:"岛上风大，听声要仔细。"},
+{name:"老吴",home:"hebian",rep:66,person:"老猎户",line:"狼走路，爪子先落地。"},
+{name:"小芬",home:"dengta",rep:60,person:"胆小",line:"那声音……不像狗。"},
+{name:"阿土",home:"huatian",rep:38,person:"爱闹",line:"农场夜里静得吓人。"},
+{name:"阿水",home:"haibian",rep:74,person:"渔民",line:"退潮时滩涂上全是印子。"},
+{name:"桂花婶",home:"xitian",rep:82,person:"沉稳",line:"我家狗只对生人叫。"},
+{name:"阿明",home:"hubian",rep:44,person:"胆小",line:"湖边有东西扑通一声！"}];
+var ACH=[
+{id:"first_save",icon:"🛡️",name:"第一夜守住了",desc:"派人成功赶走真狼"},
+{id:"see_fake3",icon:"👀",name:"火眼金睛",desc:"累计识破 3 次假警报"},
+{id:"king",icon:"👑",name:"狼王夜生还",desc:"撑过一个狼王夜"},
+{id:"build3",icon:"🔨",name:"基建狂魔",desc:"累计建 3 座村庄设施"},
+{id:"trust90",icon:"💖",name:"全镇的信任",desc:"信任达到 90"},
+{id:"perfect",icon:"🌙",name:"无羊之失",desc:"一夜一只羊都没丢"},
+{id:"redeem",icon:"🌱",name:"正名之路",desc:"帮低信誉村民正名"},
+{id:"finish",icon:"🏆",name:"守夜人毕业",desc:"打完任意一局"},
+{id:"god",icon:"✨",name:"青草镇守护神",desc:"拿到最高评级"},
+{id:"streak5",icon:"🔥",name:"连对大师",desc:"连续判断正确 5 次"},
+{id:"item",icon:"🧨",name:"道具达人",desc:"用道具化解一次警报"},
+{id:"friend",icon:"💗",name:"村民的好朋友",desc:"一位村民好感达到 3"},
+{id:"special",icon:"🌠",name:"特殊夜晚见证者",desc:"撑过一个特殊夜晚"}];
+var FAC={lamp:{icon:"💡",name:"感应灯",cost:3,desc:"该村线索更准，多一条线索"},dog:{icon:"🐕",name:"巡逻犬",cost:5,desc:"该村多一条狗吠线索"},fence:{icon:"🪵",name:"加固围栏",cost:6,desc:"该村被袭时少丢 2 只羊"}};
+
+/* ===== 存档 ===== */
+var S=null,selVillage="zhongxin";
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function save(){if(S){if(VBY[selVillage])S.selVillage=selVillage;store("qcz_save_v1",S)}}
+function achSet(){return store("qcz_ach_v1")||{}}
+function unlock(id){var a=achSet();if(!a[id]){a[id]=1;store("qcz_ach_v1",a);var d=ACH.filter(function(x){return x.id===id})[0];if(d)setTimeout(function(){toast("🏅 成就解锁："+d.name);sfx("achievement")},600)}}
+function totalSheep(){return VILLAGES.reduce(function(s,v){return s+(S.sheep[v.id]||0)},0)}
+function progress(){return S?clamp((S.day-1)/Math.max(1,S.total-1),0,1):0}
+function alertBase(){
+  if(S.mode==="quick")return S.day<=2?2:3;
+  if(S.mode==="week")return S.day<=1?2:3;
+  if(S.day<=2)return 2;if(S.day<=7)return 3;if(S.day<=14)return rnd(3,4);if(S.day<=24)return 4;return rnd(4,5);
+}
+function isKing(day){if(!S)return false;if(S.mode==="full")return day===10||day===20||day===30;if(S.mode==="week")return day===7;return day===5}
+
+function newGame(mode){
+  var sheep={},fac={};VILLAGES.forEach(function(v){sheep[v.id]=v.sheep;fac[v.id]={}});
+  S={mode:mode,total:mode==="full"?30:(mode==="week"?7:5),day:1,phase:mode==="quick"?"night":"day",
+    trust:mode==="quick"?62:(mode==="week"?55:58),supplies:mode==="quick"?7:5,peopleBonus:0,sheep:sheep,fac:fac,
+    reps:{},helped:{},tasks:[],tasksDone:0,alerts:[],peopleLeft:0,verified:false,event:null,results:null,
+    stats:{saved:0,fakeSeen:0,lost:0,built:0,dispatched:0},log:[],over:false,grade:null,markVillage:null,lockPrank:false,streak:0,bestStreak:0,affinity:{},items:{torch:1,firecracker:1,bait:1},special:null,dayEvent:null};
+  selVillage="zhongxin";S.selVillage=selVillage;
+  VILLAGERS.forEach(function(p){S.reps[p.name]=p.rep});
+  if(S.phase==="day")genTasks();else startNight();
+  save();render();window.scrollTo(0,0);tutEvent("start");
+  if(mode==="quick")sfx(isKing(S.day)?"king":"alarm");else sfx("day");
+  toast(mode==="quick"?"⚡ 短局快打：直接守夜！":"☀️ 白天先接待委托人");
+}
+
+function startNewGame(mode){
+  var saved=store("qcz_save_v1");
+  if(saved&&!saved.over){
+    var modeName=saved.mode==="full"?"30天完整版":saved.mode==="week"?"7天速通":"短局快打";
+    if(!confirm("已有未完成的守夜存档（"+modeName+" · 第 "+saved.day+" / "+saved.total+" 天）。\n新开一局会覆盖这份存档，确定要新开吗？"))return;
+  }
+  newGame(mode);
+}
+
+/* ===== 白天委托 ===== */
+var TASK_POOL=[
+{icon:"🧺",title:"帮村民搬渔获",desc:"渔港的渔船靠岸了，搭把手。",fx:function(){S.supplies+=2;return "物资 +2"}},
+{icon:"🔧",title:"修瞭望塔的灯",desc:"灯亮了，今晚多一个人愿意巡逻。",fx:function(){S.peopleBonus+=1;return "今晚人手 +1"}},
+{icon:"🍵",title:"陪阿婆英喝茶",desc:"听她讲讲各村的羊圈情况。",fx:function(){addTrust(3);return "信任 +3"}},
+{icon:"🚨",title:"举报学狼叫的人",desc:"锁定爱闹的家伙，今晚假警报变少。",fx:function(){S.lockPrank=true;return "今晚假警报概率下降"}},
+{icon:"💡",title:"给一村装感应灯",desc:"随机一个村今晚线索多一条。",fx:function(){S.markVillage=pick(VILLAGES).id;return VBY[S.markVillage].name+"今晚线索 +1"}},
+{icon:"🐑",title:"帮羊圈补草料",desc:"羊吃饱了，夜里更安静。",fx:function(){var v=pick(VILLAGES);S.sheep[v.id]+=1;return v.name+" 羊 +1"}},
+{icon:"🧑‍🤝‍🧑",title:"招募巡逻志愿者",desc:"在灯塔街口喊一嗓子。",fx:function(){S.peopleBonus+=1;return "今晚人手 +1"}},
+{icon:"📦",title:"清点小镇物资",desc:"仓库角落还有一箱手电电池。",fx:function(){S.supplies+=2;addTrust(1);return "物资 +2，信任 +1"}}
+];
+var DAY_EVENTS=[
+{icon:"🎪",name:"小镇集市日",desc:"集市上换到一箱电池，物资 +2。",fx:function(){S.supplies+=2}},
+{icon:"🌈",name:"雨后彩虹",desc:"村民心情大好，信任 +2。",fx:function(){addTrust(2)}},
+{icon:"🍞",name:"面包房请客",desc:"守夜人吃饱了，今晚人手 +1。",fx:function(){S.peopleBonus+=1}},
+{icon:"🐕",name:"村狗巡逻日",desc:"狗子们精神抖擞，今晚线索更准。",fx:function(){S.dogDay=true}},
+{icon:"🌻",name:"花田丰收",desc:"花田庄送来一篮鸡蛋，物资 +1、信任 +1。",fx:function(){S.supplies+=1;addTrust(1)}}];
+function genTasks(){
+  S.tasksDone=0;S.peopleBonus=0;S.lockPrank=false;S.markVillage=null;S.dogDay=false;
+  S.dayEvent=Math.random()<.4?pick(DAY_EVENTS):null;
+  if(S.dayEvent)S.dayEvent.fx();
+  var pool=shuffle(TASK_POOL).slice(0,2).map(function(t){return{icon:t.icon,title:t.title,desc:t.desc,pool:TASK_POOL.indexOf(t),done:false,result:""}});
+  /* 低信誉村民正名支线 */
+  var low=VILLAGERS.filter(function(p){return S.reps[p.name]<45});
+  if(low.length&&Math.random()<.8){var p=pick(low);
+    pool.push({icon:"🌱",title:"帮"+p.name+"正名",desc:"大家都不信"+p.name+"了。陪他把羊圈修好，信誉慢慢回来。",redeem:p.name,done:false,result:""});
+  }else{var t=shuffle(TASK_POOL)[0];pool.push({icon:t.icon,title:t.title,desc:t.desc,pool:TASK_POOL.indexOf(t),done:false,result:""})}
+  S.tasks=shuffle(pool);
+}
+function addTrust(n){var before=S.trust;S.trust=clamp(S.trust+n,0,100);
+  if(S.trust>=100&&n>0){S.supplies+=1} /* 信任溢出转物资 */
+  if(S.trust>=90)unlock("trust90");return S.trust-before}
+function doTask(i){
+  var t=S.tasks[i];if(!t||t.done||S.tasksDone>=2)return;
+  t.done=true;S.tasksDone++;sfx("task");buzz(20);
+  if(t.redeem){S.reps[t.redeem]=clamp(S.reps[t.redeem]+12,0,100);S.helped[t.redeem]=(S.helped[t.redeem]||0)+1;
+    t.result=t.redeem+" 信誉 +12（"+S.reps[t.redeem]+"）";addTrust(1);
+    if(S.reps[t.redeem]>=50)unlock("redeem");
+  }else t.result=TASK_POOL[t.pool].fx();
+  toast("✅ "+t.result);save();render();tutEvent("task");
+}
+function buildFac(fid){
+  var f=FAC[fid],v=selVillage;
+  if(S.fac[v][fid]||S.supplies<f.cost)return;
+  S.supplies-=f.cost;S.fac[v][fid]=1;S.stats.built++;sfx("build");
+  if(S.stats.built>=3)unlock("build3");
+  toast(f.icon+" "+VBY[v].name+" 建好"+f.name);save();render();
+}
+
+/* ===== 夜里警报与线索 ===== */
+var EVENTS=[
+{id:"moon",icon:"🌕",name:"满月之夜",desc:"月光太亮，狼更兴奋：今晚警报 +1。"},
+{id:"fog",icon:"🌫️",name:"大雾弥漫",desc:"线索没那么可靠了，仔细看信誉。"},
+{id:"swim",icon:"🏊",name:"渔民看见狼游泳",desc:"沿海村庄今晚更危险，真狼概率上升。"},
+{id:"calm",icon:"⭐",name:"星空晴朗",desc:"能见度极佳，线索更可靠。"},
+{id:"meteor",icon:"🌠",name:"流星雨",desc:"村民许愿守夜平安，物资 +2。"},
+{id:"snack",icon:"🍙",name:"村民送夜宵",desc:"热乎的饭团送到岗亭，今晚人手 +1。"},
+{id:"market",icon:"🎏",name:"夜市灯火",desc:"镇上灯火通明，信任 +3，狼不敢太放肆。"},
+{id:"howl",icon:"🐺",name:"远山狼嚎",desc:"嚎声此起彼伏，今晚真狼概率上升。"},
+{id:"rain",icon:"🌧️",name:"夜雨敲窗",desc:"雨声盖住动静，线索更不可靠。"},
+{id:"firefly",icon:"✨",name:"萤火虫之夜",desc:"萤火照亮田埂，线索更可靠。"}];
+var CLUES={
+sheep:{real:["羊群炸了窝，叫声又急又乱","羊全挤在圈角，朝着一个方向发抖","羊叫声里混着撞栏杆的动静"],fake:["羊叫了两声就安静了，像被吵醒","羊群还在慢悠悠嚼草","只有一只羊在叫，其余都在睡"]},
+track:{real:["泥地上有新鲜的梅花爪印，比狗爪大一圈","爪印一路通向羊圈，还带着拖痕","草丛被压出一道新路，挂着灰毛"],fake:["只有人的脚印，鞋纹很清楚","爪印是旧的，边缘都干了","地上是村狗的爪印，小小一串"]},
+dog:{real:["全村的狗一起狂吠，朝着山那边","狗夹着尾巴躲进屋，不敢出声","狗叫得嗓子都哑了，还在对着黑暗吼"],fake:["狗只是懒洋洋哼了两声","狗在摇尾巴，像看见熟人","狗叫了一阵就回去睡觉了"]},
+voice:{real:["喊声发抖，话都说不利索","他边喊边敲盆，声音越来越近","喊话人喘得厉害，像刚跑过来"],fake:["喊声中气十足，还带着笑","喊完还哼了两句小曲","语气像在开玩笑，越喊越起劲"]},
+lake:{real:["湖边水鸟半夜惊飞了一大片","湖面有东西游过，波纹朝羊圈方向去"],fake:["湖面平静，只有鱼跳了一下","水鸟睡得好好的，一只没动"]},
+coast:{real:["滩涂上有湿漉漉的新爪印，从海里上来的","渔船被撞得咣咣响，缆绳在晃"],fake:["滩涂上只有螃蟹洞和渔民脚印","渔船稳稳的，潮声很规律"]},
+mountain:{real:["山雾里传来一声长嚎，不像狗叫","山坡碎石滚落，像有东西跑过"],fake:["雾里只有风声，嚎声是回声","碎石是山羊踩的，白天见过"]},
+farm:{real:["农场鸡棚炸了，羽毛飞了一地","田里稻草人被撞倒，旁边有爪印"],fake:["鸡棚安安静静，鸡都在睡","稻草人是被风吹歪的"]},
+island:{real:["岛边礁石上有湿爪印，刚上岸的","渡船的绳子被咬断了一股"],fake:["礁石上只有海鸟的脚印","渡船绳子是磨旧的"]},
+town:{real:["街灯下闪过一道灰影，四条腿","垃圾桶被掀翻，拖痕通向巷子"],fake:["灰影是只大猫，尾巴翘得老高","垃圾桶是被风吹翻的"]},
+field:{real:["田埂上的草被压倒一片，还带着腥气","菜地里有新鲜的刨土痕"],fake:["草倒的方向和风一致","刨土的是田鼠洞，小小的"]}};
+var TYPE_LINES={"渔民":["潮声里好像混着别的动静。","船都系好了，就怕羊圈那边。"],"老猎户":["这脚印的深浅，不对劲。","风里有股腥气，我闻见了。"],"爱闹":["哎哎哎，这次是真的！","我发誓这次没开玩笑！"],"沉稳":["我先数了羊，少没少还不确定。","别急，听我把情况说完。"],"胆小":["我、我不敢过去看……","那黑影比狗大多了！"]};
+function makeClue(type,real,accuracy){
+  var tellsReal=Math.random()<accuracy?real:!real;
+  return{type:type,tellsReal:tellsReal,text:pick(CLUES[type][tellsReal?"real":"fake"])};
+}
+function startNight(){
+  S.phase="night";S.verified=false;S.results=null;
+  if(!S.items)S.items={torch:1,firecracker:1,bait:1};
+  if(!S.affinity)S.affinity={};if(S.streak==null)S.streak=0;
+  var king=isKing(S.day);
+  S.special=null;
+  if(S.mode==="full"&&S.day===15)S.special={id:"blood",icon:"🩸",name:"血月之夜",desc:"血月当空：警报 +1，丢羊 +1，撑过去就是传奇。"};
+  else if(S.mode==="week"&&S.day===4)S.special={id:"star",icon:"🌠",name:"流星夜",desc:"流星划过，线索格外清楚，许个愿吧。"};
+  else if(S.mode==="quick"&&S.day===3)S.special={id:"double",icon:"🐺🐺",name:"双狼夜",desc:"两头狼结伴试探，真狼概率上升。"};
+  S.event=Math.random()<.45?pick(EVENTS):null;
+  if(S.event){
+    if(S.event.id==="meteor")S.supplies+=2;
+    if(S.event.id==="market")addTrust(3);
+  }
+  var n=alertBase();
+  if(king)n+=1;if(S.event&&S.event.id==="moon")n+=1;
+  if(S.special&&S.special.id==="blood")n+=1;
+  n=Math.min(n,S.mode==="full"?6:5);
+  S.peopleLeft=4+(S.mode==="full"&&S.day>=15?1:0)+S.peopleBonus+(S.trust>=80?1:0)+((S.event&&S.event.id==="snack")?1:0);
+  var villages=shuffle(VILLAGES.filter(function(v){return S.sheep[v.id]>0})).slice(0,n);
+  S.alerts=villages.map(function(v,idx){
+    /* 喊话人：优先本村村民，狼王夜专挑低信誉 */
+    var locals=VILLAGERS.filter(function(p){return p.home===v.id});
+    var person;
+    if(king&&Math.random()<.7){person=shuffle(VILLAGERS.slice().sort(function(a,b){return S.reps[a.name]-S.reps[b.name]}).slice(0,5))[0]}
+    else person=locals.length&&Math.random()<.75?pick(locals):pick(VILLAGERS);
+    var pReal=.48+progress()*.08+(king?.10:0);
+    if(S.reps[person.name]<45)pReal+=.14; /* 狼专挑没人信的人 */
+    if(person.person==="爱闹")pReal-=.16;
+    if(person.person==="老猎户"||person.person==="沉稳")pReal+=.08;
+    if(S.lockPrank&&person.person==="爱闹")pReal+=.25;
+    if(S.event&&S.event.id==="swim"&&(v.terrain==="coast"||v.terrain==="island"))pReal+=.18;
+    if(S.event&&S.event.id==="howl")pReal+=.10;
+    if(S.event&&S.event.id==="market")pReal-=.06;
+    if(S.special&&S.special.id==="double")pReal+=.12;
+    if(S.day===1)pReal=idx===0?.92:.12; /* 新手教学：先真后假 */
+    var real=Math.random()<clamp(pReal,.05,.95);
+    var acc=(S.mode==="quick"?.74-progress()*.10:(S.mode==="week"?.76-progress()*.18:.76-progress()*.18));
+    if(S.event&&S.event.id==="fog")acc-=.16;
+    if(S.event&&S.event.id==="calm")acc+=.08;
+    if(S.fac[v.id].lamp)acc+=.10;
+    if(S.event&&S.event.id==="rain")acc-=.08;
+    if(S.event&&S.event.id==="firefly")acc+=.06;
+    if(S.special&&S.special.id==="star")acc+=.10;
+    if(S.dogDay)acc+=.05;
+    if((S.affinity[person.name]||0)>=3)acc+=.04;
+    if(person.person==="老猎户")acc+=.06;
+    var types=shuffle(["sheep","track","voice"]).concat([v.terrain]);
+    acc=clamp(acc,.42,.90);
+    var clues=types.slice(0,3).map(function(t){return makeClue(t,real,acc)});
+    if(S.fac[v.id].dog||S.markVillage===v.id)clues.push(makeClue("dog",real,acc+.05));
+    if(S.fac[v.id].lamp)clues.push(makeClue(pick(["sheep","track"]),real,acc));
+    return{vid:v.id,person:person.name,real:real,clues:clues,action:"none",revealed:false,line:Math.random()<.5?person.line:pick(TYPE_LINES[person.person]||[person.line])};
+  });
+  save();
+}
+function setAction(i,act){
+  var a=S.alerts[i],v=VBY[a.vid];
+  if(!a)return;
+  var target=(a.action===act)?"none":act;
+  /* 先算清退还旧消耗后的可用量，确认够用再扣费，避免扣了又退/漏扣 */
+  var peopleAvail=S.peopleLeft+(a.action==="dispatch"?v.cost:0);
+  var suppliesAvail=S.supplies+((a.action==="fortify"&&!a.freeFortify)?2:0);
+  if(target==="dispatch"&&peopleAvail<v.cost){sfx("error");toast("👥 人手不够了！"+v.name+"要派 "+v.cost+" 人");render();return}
+  if(target==="fortify"&&suppliesAvail<2){sfx("error");toast("📦 物资不够加固（要 2，现有 "+suppliesAvail+"）");render();return}
+  /* 退还旧消耗 */
+  if(a.action==="dispatch")S.peopleLeft+=v.cost;
+  if(a.action==="fortify"&&!a.freeFortify)S.supplies+=2;
+  a.freeFortify=false;
+  /* 扣新消耗：加固明确扣 2 物资 */
+  if(target==="dispatch")S.peopleLeft-=v.cost;
+  if(target==="fortify"){S.supplies-=2;toast("🪵 "+v.name+"已加固，物资 -2（剩 "+S.supplies+"）")}
+  a.action=target;tutEvent("action");sfx(target==="dispatch"?"dispatch":target==="fortify"?"fortify":"none");buzz(15);save();render();
+}
+function useItem(i,kind){
+  var a=S.alerts[i];if(!a||!S.items||S.items[kind]<=0)return;
+  if(kind==="firecracker"){
+    if(a.action==="scare")return;
+    if(a.action==="dispatch")S.peopleLeft+=VBY[a.vid].cost;
+    if(a.action==="fortify"&&!a.freeFortify)S.supplies+=2;
+    S.items.firecracker--;a.action="scare";a.freeFortify=false;
+    sfx("alarm");buzz([30,40,30]);toast("🧨 鞭炮一响，"+VBY[a.vid].name+"动静全被盖住了！");
+  }else if(kind==="bait"){
+    if(a.action==="fortify")return;
+    if(a.action==="dispatch")S.peopleLeft+=VBY[a.vid].cost;
+    S.items.bait--;a.action="fortify";a.freeFortify=true;
+    sfx("fortify");toast("🍖 诱饵放好了，"+VBY[a.vid].name+"羊圈免费加固！");
+  }
+  tutEvent("action");save();render();
+}
+function verify(i){
+  var a=S.alerts[i];
+  if(a.revealed)return;
+  if(S.verified){
+    if(S.items&&S.items.torch>0){S.items.torch--;a.revealed=true;sfx(a.real?"verifyReal":"verifyFake");buzz(40);
+      toast("🔦 手电照过去："+(a.real?"真有狼！快派人！":"虚惊一场，没有狼"));save();render();return}
+    return;
+  }
+  if(S.peopleLeft<1){sfx("error");toast("👥 没人手陪你去核实了");return}
+  S.peopleLeft-=1;S.verified=true;a.revealed=true;sfx(a.real?"verifyReal":"verifyFake");buzz(40);
+  toast(a.real?"🔦 亲自核实：真有狼！快派人！":"🔦 亲自核实：虚惊一场，没有狼");
+  save();render();
+}
+function resolveNight(){
+  var king=isKing(S.day),lostTonight=0;
+  S.results=S.alerts.map(function(a){
+    var v=VBY[a.vid],lost=0,msg="",dTrust=0;
+    if(a.real&&a.action==="scare"){msg="鞭炮噼里啪啦，狼吓得扭头就跑！羊一只没少。";dTrust=2;S.stats.saved++;unlock("item")}
+    else if(!a.real&&a.action==="scare"){msg="鞭炮吓跑了全村的狗，狼影子都没有。";dTrust=-2;unlock("item")}
+    else if(a.real&&a.action==="dispatch"){msg="巡逻队赶到，狼夹着尾巴跑了！羊一只没少。";dTrust=3;S.stats.saved++;S.stats.dispatched++;unlock("first_save")}
+    else if(a.real&&a.action==="fortify"){lost=Math.max(0,2-(S.fac[a.vid].fence?1:0));msg="狼撞了加固的羊圈，还是叼走 "+lost+" 只才被吓退。";dTrust=-2}
+    else if(a.real){lost=(king?rnd(5,7):rnd(3,5))+((S.special&&S.special.id==="blood")?1:0);if(S.fac[a.vid].fence)lost=Math.max(1,lost-2);msg="没人去……狼大摇大摆叼走了 "+lost+" 只羊。";dTrust=-12}
+    else if(a.action==="dispatch"){msg="跑了一趟，什么都没有。村民嘀咕：又被耍了。";dTrust=-6;S.stats.dispatched++}
+    else if(a.action==="fortify"){msg="加固了个寂寞，物资白花了，但羊很安心。";dTrust=-3}
+    else{msg="按兵不动，果然是虚惊一场。识破了！";dTrust=3;S.stats.fakeSeen++;if(S.stats.fakeSeen>=3)unlock("see_fake3")}
+    lost=Math.min(lost,S.sheep[a.vid]);S.sheep[a.vid]-=lost;S.stats.lost+=lost;lostTonight+=lost;
+    /* 信誉结算 */
+    if(a.real)S.reps[a.person]=clamp(S.reps[a.person]+6,0,100);
+    else S.reps[a.person]=clamp(S.reps[a.person]-(a.action==="none"?12:8),0,100);
+    addTrust(dTrust);
+    var correct=(a.real&&(a.action==="dispatch"||a.action==="scare"))||(!a.real&&a.action==="none");
+    if(correct){S.streak=(S.streak||0)+1;S.bestStreak=Math.max(S.bestStreak||0,S.streak);
+      if(S.streak>=5)unlock("streak5");
+      if(S.streak%4===0){S.supplies+=1;msg+=" 🔥连对"+S.streak+"次，奖励物资+1！"}
+      S.affinity[a.person]=(S.affinity[a.person]||0)+1;
+      if(S.affinity[a.person]>=3)unlock("friend");
+    }else{S.streak=0;S.affinity[a.person]=Math.max(0,(S.affinity[a.person]||0)-1)}
+    var right=a.clues.filter(function(c){return c.tellsReal===a.real}).length;
+    return{vid:a.vid,person:a.person,real:a.real,action:a.action,lost:lost,msg:msg,dTrust:dTrust,clueRight:right,clueTotal:a.clues.length};
+  });
+  if(lostTonight===0)unlock("perfect");
+  if(king)unlock("king");
+  if(S.special)unlock("special");
+  S.phase="settle";S.peopleBonus=0;save();render();window.scrollTo(0,0);tutEvent("settle");
+  sfx("settle");
+  S.results.forEach(function(r,i){setTimeout(function(){
+    if(r.real&&r.action==="dispatch")sfx("saved");
+    else if(!r.real&&r.action==="none")sfx("fakeSeen");
+    else if(r.lost>0)sfx("lost");
+    else sfx("neutral");
+  },350+i*380)});
+  buzz([40,60,40]);
+}
+function nextDay(){
+  if(totalSheep()<=0||S.trust<=0||S.day>=S.total){finish();return}
+  S.day++;S.results=null;
+  if(S.mode==="quick"){startNight();sfx(isKing(S.day)?"king":"alarm");toast("🌙 第 "+S.day+" 夜"+(isKing(S.day)?" · 👑 狼王夜！":""))}
+  else{genTasks();S.phase="day";sfx("day");toast("☀️ 第 "+S.day+" 天")}
+  save();render();window.scrollTo(0,0);
+}
+function finish(){
+  S.phase="end";S.over=true;unlock("finish");
+  var startSheep=VILLAGES.reduce(function(s,v){return s+v.sheep},0);
+  var score=Math.round(totalSheep()/startSheep*55+S.trust*.3+Math.min(15,S.stats.fakeSeen*2+S.stats.saved));
+  var g;
+  if(totalSheep()<=0)g={icon:"🐺",name:"羊圈空了",desc:"狼吃饱了，青草镇的夜晚安静得可怕。再来一局吧。"};
+  else if(S.trust<=0)g={icon:"💔",name:"没人信你了",desc:"信任见底，村民不再听守夜人的了。"};
+  else if(score>=82){g={icon:"✨",name:"青草镇守护神",desc:"13 个街区村庄夜夜安稳，狼听见你的名字都绕道走。"};unlock("god")}
+  else if(score>=64)g={icon:"🏆",name:"金牌守夜人",desc:"羊群大体无恙，村民提起你都竖大拇指。"};
+  else if(score>=48)g={icon:"🛡️",name:"靠谱守夜人",desc:"有惊无险，青草镇的夜晚交给你还算放心。"};
+  else if(score>=32)g={icon:"🔦",name:"守夜新手",desc:"丢了些羊，但你已经摸到辨狼的门道了。"};
+  else g={icon:"🐑",name:"羊比你还紧张",desc:"多看线索、多看信誉，下一局会更好。"};
+  S.grade={score:score,icon:g.icon,name:g.name,desc:g.desc};
+  store("qcz_save_v1",null);render();window.scrollTo(0,0);
+  setTimeout(function(){sfx(score>=50&&totalSheep()>0&&S.trust>0?"finishGood":"finishBad")},120);
+}
+
+/* ===== 渲染 ===== */
+function personBy(name){return VILLAGERS.filter(function(p){return p.name===name})[0]}
+function hudHTML(){
+  return '<div class="hud">'
+  +'<div class="chip"><small>'+(S.mode==="quick"?"夜晚":"天数")+'</small>'+(S.phase==="night"||S.phase==="settle"?"🌙":"☀️")+" "+S.day+" / "+S.total+'</div>'
+  +'<div class="chip"><small>羊群</small>🐑 '+totalSheep()+'</div>'
+  +'<div class="chip"><small>物资</small>📦 '+S.supplies+'</div>'
+  +'<div class="chip"><small>信任</small>💖 '+S.trust+'</div></div>'
+  +'<div class="trustbar" aria-label="信任"><i style="width:'+S.trust+'%"></i></div>';
+}
+function mapHTML(alertIds){
+  var lines=VILLAGES.map(function(v){var c=VBY.zhongxin;return '<line x1="'+c.x+'" y1="'+c.y+'" x2="'+v.x+'" y2="'+v.y+'" stroke="#ffffff88" stroke-width=".7" stroke-dasharray="2 2"/>'}).join("");
+  var nodes=VILLAGES.map(function(v){
+    var isAlert=alertIds&&alertIds.indexOf(v.id)>=0;
+    var facIcons=Object.keys(S.fac[v.id]).map(function(f){return FAC[f].icon}).join("");
+    return '<button class="vnode'+(selVillage===v.id?" sel":"")+(isAlert?" alert":"")+'" style="left:'+v.x+'%;top:'+v.y+'%" onclick="tapVillage(\''+v.id+'\')" aria-label="'+v.name+'">'
+    +(isAlert?'<span class="boom">狼来了！</span>':"")
+    +'<span class="badge">'+v.icon+'</span><span class="nm">'+v.short+'</span><br><span class="sub">🐑'+S.sheep[v.id]+" · 派"+v.cost+"人"+(facIcons?" "+facIcons:"")+'</span></button>';
+  }).join("");
+  return '<div class="mapwrap"><div class="map"><div class="sea"></div><div class="lake">⛵</div><div class="hill">⛰️</div>'
+  +'<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+lines+'</svg>'+nodes+'</div></div>';
+}
+function tapVillage(id){if(!VBY[id])return;selVillage=id;if(S){S.selVillage=id;save()}sfx("tap");render()}
+function calHTML(){
+  var h='<div class="mooncal">';
+  for(var d=1;d<=S.total;d++){
+    var king=isKing(d),cls=d<S.day?"done":(d===S.day?"now":"");
+    h+='<span class="'+cls+(king?" king":"")+'" title="第'+d+'天'+(king?" 狼王夜":"")+'">'+(king?"👑":d)+'</span>';
+  }
+  return h+"</div>";
+}
+function achHTML(){
+  var a=achSet();
+  return '<div class="ach">'+ACH.map(function(x){
+    return '<div class="a'+(a[x.id]?"":" lock")+'">'+x.icon+" <b>"+x.name+"</b><br>"+x.desc+(a[x.id]?" ✅":"")+"</div>";
+  }).join("")+"</div>";
+}
+function bottomBar(html){return '<div class="bottombar"><div class="inner">'+html+"</div></div>"}
+
+function renderHome(){
+  document.body.className="";setBgmMode("day");
+  var saved=store("qcz_save_v1");
+  var cont=saved&&!saved.over?'<button class="mode" onclick="continueGame()"><span class="ic">▶️</span><span><b>继续守夜</b><small>'+(saved.mode==="full"?"30天完整版":saved.mode==="week"?"7天速通":"短局快打")+" · 第 "+saved.day+" / "+saved.total+" 天 · 羊 "+Object.keys(saved.sheep).reduce(function(s,k){return s+saved.sheep[k]},0)+' 只</small></span></button>':"";
+  $("#app").innerHTML=
+  '<div class="sticker tape hero"><span class="tag pink">狼来了！</span> <span class="tag">13个街区村庄</span> <span class="tag mint">辨真假</span> <span class="tag sky">难度↑ 新版</span>'
+  +'<div class="critters">🐺🌙🐑</div><h1>青草镇守夜人</h1>'
+  +'<p>夜里有人喊「狼来了」——是真狼，还是耍你？<br>看线索、看信誉，人手有限，派错就丢羊。</p></div>'+soundBtnHTML()+'<div class="soundbar"><button class="mini" onclick="startTutorial()">🎓 新手引导（分步带你玩一遍）</button></div>'
+  +'<div class="modes">'+cont
+  +'<button class="mode" onclick="startNewGame(\'quick\')"><span class="tag red rec">推荐 · 3分钟一局</span><span class="ic">⚡</span><span><b>短局快打 · 5夜</b><small>🟢 入门难度：线索相对更准。跳过白天直接守夜，最后一夜狼王夜，新手也能通关。</small></span></button>'
+  +'<button class="mode" onclick="startNewGame(\'week\')"><span class="ic">🗓️</span><span><b>7天速通</b><small>🟠 进阶难度：白天接待委托攒资源，夜里辨狼派人；警报更多、线索更似真似假，派错代价更大。第7夜狼王来袭。</small></span></button>'
+  +'<button class="mode" onclick="startNewGame(\'full\')"><span class="ic">🏆</span><span><b>30天完整版</b><small>🔴 硬核难度：警报逐周增多到5~6处、线索越来越不可靠，扛过第10/20/30夜的狼王。</small></span></button>'
+  +'</div>'
+  +'<details class="sticker"><summary>📖 怎么玩？（30秒看懂）</summary>'
+  +'<p><b>白天</b>：今日可处理2件（3选2），从 3 件委托里选 2 件处理，攒人手、物资和信任；点地图上的村庄，用物资建感应灯💡、巡逻犬🐕、围栏🪵。</p>'
+  +'<p><b>夜里</b>：多个村庄同时喊狼。每条警报有喊话人的<b>信誉</b>和 3 条<b>线索</b>（羊叫、脚印、村狗、语气、地形）。线索大多指向真相，但不全对。</p>'
+  +'<ul><li>🚶 <b>派人</b>：真狼能赶走，假警报白跑还掉信任。远村（麦田、花田、山坡、渔港、小岛、河边）要 2 人。</li>'
+  +'<li>🪵 <b>加固羊圈</b>（2物资）：真狼也只丢 2 只（有围栏丢1只）。</li>'
+  +'<li>🔦 <b>亲自核实</b>：每晚一次，直接看穿真假，但占用 1 个人手。</li>'
+  +'<li>😴 <b>按兵不动</b>：赌它是假的，识破涨信任；赌错丢 3~5 只羊（狼王夜 5~7 只）。</li></ul>'
+  +'<p>🎒 <b>道具</b>：每局带手电🔦（多核实一次）、鞭炮🧨（吓跑真狼不用派人）、诱饵🍖（免费加固）各1个；🔥连对4次奖励物资。白天夜里都有随机事件，还有血月、流星、双狼等特殊夜晚，每局都不一样。</p><p>⚠️ 说谎的人信誉会掉，信誉越低越没人信——而狼，偏偏专挑这种人下手。</p><p>🔊 声音默认开，点一下页面后开始播放；主页右上角可静音。白天和夜里背景音乐不同，狼王夜更紧张。</p></details>'
+  +'<div class="sticker" style="margin-top:12px"><h3>🏅 成就图鉴</h3><div style="height:10px"></div>'+achHTML()+'</div>'
+  +'<p style="text-align:center;opacity:.65;font-size:13px;margin-top:14px">湖边 · 中心 · 灯塔 · 渔港 · 海边 · 小岛 · 西田 · 井边 · 东田 · 山坡 · 河边 · 麦田 · 花田</p>';
+}
+function continueGame(){S=store("qcz_save_v1");if(!S){renderHome();return}selVillage=(S.selVillage&&VBY[S.selVillage])?S.selVillage:"zhongxin";if(!S.items)S.items={torch:1,firecracker:1,bait:1};if(!S.affinity)S.affinity={};if(S.streak==null)S.streak=0;render();window.scrollTo(0,0);sfx(S.phase==="night"?(isKing(S.day)?"king":"alarm"):"click")}
+
+function renderDay(){
+  document.body.className="";setBgmMode("day");
+  var v=VBY[selVillage];
+  var tasks=S.tasks.map(function(t,i){
+    return '<div class="sticker card"><h3>'+t.icon+" "+esc(t.title)+'</h3><p>'+esc(t.desc)+'</p>'
+    +(t.done?'<span class="tag mint">✅ '+esc(t.result)+'</span>'
+      :'<button class="mini" '+(S.tasksDone>=2?"disabled":"")+' onclick="doTask('+i+')">处理这件委托</button>')
+    +"</div>";
+  }).join("");
+  var facBtns=Object.keys(FAC).map(function(fid){var f=FAC[fid],has=S.fac[selVillage][fid];
+    return '<button class="mini'+(has?" on":"")+'" '+(has||S.supplies<f.cost?"disabled":"")+' onclick="buildFac(\''+fid+'\')">'+f.icon+" "+f.name+(has?" ✅":" · "+f.cost+"物资")+'<br><small>'+f.desc+"</small></button>";
+  }).join("");
+  $("#app").innerHTML=hudHTML()
+  +(S.dayEvent?'<div class="sticker card" style="margin-bottom:12px"><h3>'+S.dayEvent.icon+" "+S.dayEvent.name+'</h3><p>'+S.dayEvent.desc+"</p></div>":"")
+  +'<div class="phasebar"><h2>☀️ 第 '+S.day+' 天 · 白天</h2><button class="mini" style="flex:0" onclick="goHome()">🏠 主页</button></div>'
+  +mapHTML(null)
+  +'<div class="sticker card" style="margin-top:12px"><h3>'+v.icon+" "+v.name+' <span class="tag sky">🐑 '+S.sheep[v.id]+' 只 · 派人 '+v.cost+' 人</span></h3>'
+  +'<p>点地图换村庄。给村庄建长期设施，夜里就多一分把握：</p><div class="row">'+facBtns+"</div></div>"
+  +'<div class="phasebar" style="margin-top:16px"><h2>🧑‍🤝‍🧑 今日委托</h2><span class="tag '+(S.tasksDone>=2?"mint":"pink")+'">今日可处理2件（3选2）· 已处理 '+S.tasksDone+' / 2</span></div>'
+  +'<p style="margin:0 2px 10px;line-height:1.6;opacity:.85">下面有 3 件委托，今天最多处理 2 件，选对你最有用的 2 件。</p>'
+  +'<div class="grid" id="tutTasks">'+tasks+"</div>"
+  +'<details class="sticker"><summary>🌙 守夜日历（👑 = 狼王夜）</summary>'+calHTML()+'</details>'
+  +bottomBar('<button class="jelly" onclick="enterNight()">🌙 入夜守夜'+(isKing(S.day)?" · 👑 狼王夜！":"")+"</button>");
+}
+function enterNight(){startNight();tutEvent("night");sfx(isKing(S.day)?"king":"night");if(!isKing(S.day))setTimeout(function(){sfx("alarm")},650);buzz([60,40,60]);render();window.scrollTo(0,0);toast(isKing(S.day)?"👑 狼王夜！警报更多，狼更凶":"🌙 夜幕降临，有人喊狼了……")}
+
+function renderNight(){
+  document.body.className="night";setBgmMode(isKing(S.day)?"king":"night");
+  var king=isKing(S.day);
+  var hint=S.day===1?"💡 新手提示：线索大多指向真相；信誉高的人喊话更可信。先看线索再派人。":
+    (king?"👑 狼王夜：警报多、丢羊翻倍，狼专挑没人信的人下手！":"人手有限，远村要 2 人。拿不准的可以亲自核实（每晚一次，占 1 人手）。");
+  var cards=S.alerts.map(function(a,i){
+    var v=VBY[a.vid],p=personBy(a.person),rep=S.reps[a.person];
+    var clues=a.clues.map(function(c){return '<div class="clue">🔎 '+esc(c.text)+"</div>"}).join('<div style="height:7px"></div>');
+    var actBtn=function(act,label){return '<button class="mini'+(a.action===act?" on":"")+'" onclick="setAction('+i+',\''+act+'\')">'+label+"</button>"};
+    return '<div class="sticker card'+(i===0?" tut-first-alert":"")+'"><h3><span class="tag red">狼来了！</span> '+v.icon+" "+v.name+'</h3>'
+    +'<p>🗣️ <b>'+esc(a.person)+'</b>（'+p.person+((S.affinity&&S.affinity[a.person])?' · 💗好感'+S.affinity[a.person]:'')+'）喊的：「'+esc(a.line||p.line)+'」</p>'
+    +'<div class="rep"><span>信誉 '+rep+(rep<45?" ⚠️ 没人信他":"")+'</span><span class="repbar"><i style="width:'+rep+'%"></i></span></div>'
+    +'<div style="height:9px"></div>'+clues
+    +(a.revealed?'<p><span class="tag '+(a.real?"red":"mint")+'">🔦 核实结果：'+(a.real?"真有狼！":"虚惊一场")+"</span></p>":"")
+    +'<div class="row tut-actions" style="margin-top:11px">'
+    +actBtn("dispatch","🚶 派人（"+v.cost+"人）")
+    +actBtn("fortify","🪵 加固（2物资）")
+    +actBtn("none","😴 按兵不动")
+    +"</div>"
+    +(!a.revealed?'<button class="mini" style="width:100%;margin-top:8px" '+((S.verified&&!(S.items&&S.items.torch>0))?"disabled":"")+' onclick="verify('+i+')">🔦 亲自核实这一村'+(S.verified?"（用手电道具×"+(S.items?S.items.torch:0)+"）":"（占1人手）")+"</button>":"")
+    +'<div class="row" style="margin-top:8px">'
+    +'<button class="mini'+(a.action==="scare"?" on":"")+'" '+((!S.items||S.items.firecracker<=0||a.action==="scare")?"disabled":"")+' onclick="useItem('+i+',\'firecracker\')">🧨 鞭炮×'+(S.items?S.items.firecracker:0)+'</button>'
+    +'<button class="mini" '+((!S.items||S.items.bait<=0||a.action==="fortify")?"disabled":"")+' onclick="useItem('+i+',\'bait\')">🍖 诱饵免费加固×'+(S.items?S.items.bait:0)+'</button></div>' 
+    +"</div>";
+  }).join("");
+  $("#app").innerHTML=hudHTML()
+  +'<div class="phasebar"><h2>🌙 第 '+S.day+' 夜'+(king?' <span class="tag red">👑 狼王夜</span>':"")+'</h2><span class="tag sky">👥 人手剩 '+S.peopleLeft+"</span></div>"
+  +(S.special?'<div class="sticker card" style="margin-bottom:12px"><h3>'+S.special.icon+" "+S.special.name+' <span class="tag red">特殊夜晚</span></h3><p>'+S.special.desc+"</p></div>":"")
+  +(S.event?'<div class="sticker card" style="margin-bottom:12px"><h3>'+S.event.icon+" "+S.event.name+'</h3><p>'+S.event.desc+"</p></div>":"")
+  +((S.streak>=2)?'<p style="margin:0 2px 10px"><span class="tag pink">🔥 连对 '+S.streak+' 次 · 再对 '+(4-S.streak%4)+' 次得物资奖励</span></p>':"")
+  +mapHTML(S.alerts.map(function(a){return a.vid}))
+  +'<p style="line-height:1.6;margin:12px 2px 0">'+hint+"</p>"
+  +'<div class="grid">'+cards+"</div>"
+  +bottomBar('<button class="jelly ghost" style="flex:0" onclick="goHome()">🏠</button><button class="jelly" onclick="resolveNight()">🌅 天亮了 · 揭晓真假</button>');
+}
+function renderSettle(){
+  document.body.className="";setBgmMode("day");
+  var cards=S.results.map(function(r,i){
+    var v=VBY[r.vid];
+    return '<div class="sticker card flip" style="animation-delay:'+(i*.28)+'s"><h3>'
+    +(r.real?'<span class="tag red">🐺 真狼</span>':'<span class="tag mint">🎭 假警报</span>')+" "+v.icon+" "+v.name+"</h3>"
+    +'<p>🗣️ '+esc(r.person)+" 喊的 · 你选择了<b>"+(r.action==="dispatch"?"派人":r.action==="fortify"?"加固羊圈":r.action==="scare"?"放鞭炮":"按兵不动")+"</b></p>"
+    +'<p>'+esc(r.msg)+"</p>"
+    +'<p><span class="tag sky">线索复盘：'+r.clueTotal+" 条里 "+r.clueRight+" 条指向真相</span> "
+    +(r.lost?'<span class="tag red">🐑 -'+r.lost+"</span>":'<span class="tag mint">🐑 无损失</span>')+" "
+    +'<span class="tag '+(r.dTrust>=0?"mint":"pink")+'">信任 '+(r.dTrust>=0?"+":"")+r.dTrust+"</span></p></div>";
+  }).join("");
+  var last=S.day>=S.total||totalSheep()<=0||S.trust<=0;
+  $("#app").innerHTML=hudHTML()
+  +'<div class="phasebar"><h2>🌅 第 '+S.day+' 夜 · 天亮结算</h2></div>'
+  +mapHTML(null)
+  +'<div class="grid" id="tutSettle">'+cards+"</div>"
+  +bottomBar('<button class="jelly" onclick="nextDay()">'+(last?"🏆 查看最终评级":(S.mode==="quick"?"🌙 进入第 "+(S.day+1)+" 夜":"☀️ 进入第 "+(S.day+1)+" 天"))+"</button>");
+}
+function renderEnd(){
+  document.body.className="";setBgmMode("day");
+  var g=S.grade;
+  $("#app").innerHTML=
+  '<div class="sticker tape hero"><div class="biggrade">'+g.icon+'</div><h1 style="font-size:32px">'+g.name+'</h1>'
+  +'<p>'+g.desc+'</p><p><span class="tag pink">综合评分 '+g.score+" 分</span> <span class=\"tag\">"+(S.mode==="full"?"30天完整版":S.mode==="week"?"7天速通":"短局快打")+"</span></p></div>"
+  +'<div class="sticker" style="margin-top:14px">'
+  +'<div class="kv"><span>🐑 保住的羊</span><b>'+totalSheep()+" 只</b></div>"
+  +'<div class="kv"><span>🐺 被叼走的羊</span><b>'+S.stats.lost+" 只</b></div>"
+  +'<div class="kv"><span>🛡️ 派人赶走真狼</span><b>'+S.stats.saved+" 次</b></div>"
+  +'<div class="kv"><span>👀 识破假警报</span><b>'+S.stats.fakeSeen+" 次</b></div>"
+  +'<div class="kv"><span>💖 最终信任</span><b>'+S.trust+"</b></div>"
+  +'<div class="kv"><span>🔨 建的设施</span><b>'+S.stats.built+" 座</b></div></div>"
+  +'<div class="row" style="margin-top:14px"><button class="jelly green" onclick="downloadPoster()">🖼️ 下载战绩海报</button>'
+  +'<button class="jelly blue" onclick="copyResult()">📋 复制战绩</button></div>'
+  +'<div class="sticker" style="margin-top:14px"><h3>🏅 成就图鉴</h3><div style="height:10px"></div>'+achHTML()+"</div>"
+  +bottomBar('<button class="jelly ghost" onclick="goHome()">🏠 主页</button><button class="jelly" onclick="startNewGame(\''+S.mode+'\')">🔁 再来一局</button>');
+}
+function goHome(){if(S&&!S.over)save();S=null;sfx("home");renderHome();window.scrollTo(0,0)}
+
+/* ===== 新手引导：分步高亮，可跳过，主页可重看 ===== */
+var TUT={active:false,step:0};
+var TUT_STEPS=[
+{phase:"home",sel:".modes",title:"🎓 第1步：选一个模式",text:"第一次玩推荐「短局快打」或「7天速通」。点任意一个模式开始，我会接着带你走。"},
+{phase:"day",sel:"#tutTasks",title:"☀️ 第2步：白天 3选2 委托",text:"白天从 3 件委托里选 2 件处理，攒人手、物资和信任。点一件委托试试。"},
+{phase:"day",sel:".bottombar .jelly",title:"🌙 第3步：入夜守夜",text:"委托处理完（或想直接开始），点底部按钮入夜。夜里才是重头戏。"},
+{phase:"night",sel:".tut-first-alert",title:"🔎 第4步：看线索辨真假",text:"每条警报看两样：喊话人的信誉 + 3 条线索。线索大多指向真相，但不全对；信誉低的人也可能说真话。"},
+{phase:"night",sel:".tut-actions",title:"🚶 第5步：派人 / 加固 / 按兵不动",text:"觉得真狼就派人（远村要2人）；拿不准可加固羊圈或亲自核实；觉得是假的就按兵不动。选好后点底部「天亮了」。"},
+{phase:"settle",sel:"#tutSettle",title:"🌅 第6步：天亮结算复盘",text:"这里揭晓真假，还会复盘线索对了几条。记住：说谎的人信誉会掉，而狼偏偏专挑没人信的人下手。引导完成，祝守夜顺利！"}];
+function curPhase(){return !S?"home":S.phase}
+function startTutorial(){TUT.active=true;TUT.step=0;if(S){S=null}renderHome();window.scrollTo(0,0);applyTut();sfx("click")}
+function endTutorial(){TUT.active=false;try{localStorage.setItem("qcz_tut_v1","1")}catch(e){}applyTut()}
+function skipTutorial(){endTutorial();toast("🎓 已跳过引导，主页可随时重看")}
+function tutNext(){
+  if(!TUT.active)return;
+  var st=TUT_STEPS[TUT.step];
+  if(st&&st.phase!==curPhase()){toast("👆 先按指引操作这一步哦");applyTut();return}
+  TUT.step++;
+  if(TUT.step>=TUT_STEPS.length){endTutorial();toast("🎓 引导完成！");return}
+  applyTut();
+}
+function tutEvent(ev){
+  if(!TUT.active)return;
+  var map={start:0,task:1,night:2,action:4,settle:5};
+  if(ev==="action"&&TUT.step===3)TUT.step=4;
+  if(map[ev]!==TUT.step){applyTut();return}
+  if(ev==="start"&&S&&S.mode==="quick")TUT.step=3;
+  else if(ev==="settle"){TUT.step=5}
+  else TUT.step++;
+  if(TUT.step>=TUT_STEPS.length){endTutorial();return}
+  setTimeout(applyTut,60);
+}
+function applyTut(){
+  document.querySelectorAll(".tut-hl").forEach(function(e){e.classList.remove("tut-hl")});
+  var old=document.getElementById("tutCard");if(old)old.remove();
+  if(!TUT.active)return;
+  var st=TUT_STEPS[TUT.step];if(!st){endTutorial();return}
+  if(st.phase!==curPhase())return; /* 等进入对应阶段再显示 */
+  var el=document.querySelector(st.sel);
+  if(el){el.classList.add("tut-hl");setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"center"})},80)}
+  var card=document.createElement("div");card.className="tutcard";card.id="tutCard";
+  var dots=TUT_STEPS.map(function(_,i){return i===TUT.step?"●":"○"}).join("");
+  var last=TUT.step===TUT_STEPS.length-1;
+  card.innerHTML='<div class="tutdots">'+dots+'</div><h3>'+st.title+'</h3><p>'+st.text+'</p>'
+    +'<div class="row"><button class="jelly ghost" onclick="skipTutorial()">跳过引导</button>'
+    +'<button class="jelly green" onclick="tutNext()">'+(last?"完成 ✅":"下一步 →")+'</button></div>';
+  document.body.appendChild(card);
+}
+function render(){
+  if(!S){renderHome();return}
+  if(S.phase==="day")renderDay();
+  else if(S.phase==="night")renderNight();
+  else if(S.phase==="settle")renderSettle();
+  else renderEnd();
+  applyTut();
+}
+function resultText(){
+  return "🐺🌙🐑《青草镇守夜人》战绩："+S.grade.icon+" "+S.grade.name+"（"+S.grade.score+"分）｜保住 "+totalSheep()+" 只羊，识破 "+S.stats.fakeSeen+" 次假警报，赶走真狼 "+S.stats.saved+" 次。你能守住青草镇的夜晚吗？";
+}
+function copyResult(){
+  var t=resultText();
+  function done(){sfx("success");toast("📋 战绩已复制，发给朋友挑战吧")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){toast(t)});
+  else toast(t);
+}
+function downloadPoster(){
+  var c=document.createElement("canvas");c.width=750;c.height=1000;var x=c.getContext("2d");
+  var gr=x.createLinearGradient(0,0,0,1000);gr.addColorStop(0,"#1d2658");gr.addColorStop(1,"#ff8fab");x.fillStyle=gr;x.fillRect(0,0,750,1000);
+  x.fillStyle="#ffffff33";for(var i=0;i<70;i++){x.beginPath();x.arc(Math.random()*750,Math.random()*620,Math.random()*3+1,0,7);x.fill()}
+  x.textAlign="center";x.fillStyle="#fff";
+  x.font="90px sans-serif";x.fillText("🐺🌙🐑",375,170);
+  x.font="bold 62px sans-serif";x.fillText("青草镇守夜人",375,270);
+  x.font="110px sans-serif";x.fillText(S.grade.icon,375,430);
+  x.font="bold 58px sans-serif";x.fillText(S.grade.name,375,530);
+  x.font="36px sans-serif";x.fillText("综合评分 "+S.grade.score+" 分",375,600);
+  x.font="34px sans-serif";
+  x.fillText("🐑 保住 "+totalSheep()+" 只羊 · 👀 识破假警报 "+S.stats.fakeSeen+" 次",375,690);
+  x.fillText("🛡️ 赶走真狼 "+S.stats.saved+" 次 · 💖 信任 "+S.trust,375,750);
+  x.font="bold 38px sans-serif";x.fillText("你能守住青草镇的夜晚吗？",375,880);
+  var a=document.createElement("a");a.download="青草镇守夜人战绩.png";a.href=c.toDataURL("image/png");a.click();
+  sfx("success");toast("🖼️ 海报已生成");
+}
+renderHome();
+try{if(!localStorage.getItem("qcz_tut_v1")&&!store("qcz_save_v1")){TUT.active=true;TUT.step=0;applyTut()}}catch(e){}
+</script>
+</body>
+</html>
